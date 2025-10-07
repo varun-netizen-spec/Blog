@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Blog for Students</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f5f7fa;
+      color: #333;
+      line-height: 1.6;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    header h1 {
+      color: #2a9d8f;
+    }
+    .intro {
+      max-width: 700px;
+      margin: 0 auto 40px;
+      background: white;
+      padding: 25px 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgb(0 0 0 / 0.1);
+    }
+    .blog-list {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .blog-post {
+      background: white;
+      margin-bottom: 20px;
+      padding: 20px 25px;
+      border-radius: 6px;
+      box-shadow: 0 2px 4px rgb(0 0 0 / 0.07);
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .blog-post:hover {
+      background: #e0f2f1;
+    }
+    .blog-post h3 {
+      margin-top: 0;
+      color: #264653;
+    }
+    .load-more {
+      display: block;
+      margin: 30px auto;
+      background: #2a9d8f;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .load-more:hover {
+      background: #21867a;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AI Blog for Students</h1>
+    <p>Your go-to place for simple, fun, and useful AI content!</p>
+  </header>
+
+  <section class="intro">
+    <p>
+      Welcome! Our AI blog is specially crafted for students who want to understand Artificial Intelligence in a clear, easy way. Discover how AI works, why it matters, and how you can start learning today.
+    </p>
+  </section>
+
+  <section class="blog-list" id="blogList">
+    <article class="blog-post">
+      <h3>What is Artificial Intelligence? A Simple Guide</h3>
+      <p>Learn the basics of AI and why it’s changing the world.</p>
+    </article>
+    <article class="blog-post">
+      <h3>5 Cool Examples of AI You Use Every Day</h3>
+      <p>Discover AI in your favorite apps and gadgets.</p>
+    </article>
+    <article class="blog-post">
+      <h3>How to Start Learning AI: Tips for Beginners</h3>
+      <p>Free resources and fun projects to kickstart your AI journey.</p>
+    </article>
+  </section>
+
+  <button class="load-more" id="loadMoreBtn">Load More Posts</button>
+
+  <script>
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+    const blogList = document.getElementById('blogList');
+
+    const morePosts = [
+      {
+        title: "Why AI Matters for Students",
+        description: "Explore how AI skills can open doors to your future career."
+      },
+      {
+        title: "Understanding Machine Learning in Simple Terms",
+        description: "Break down the basics of machine learning with fun examples."
+      },
+      {
+        title: "AI Ethics: What You Should Know",
+        description: "Learn why ethical AI is important and what it means for society."
+      }
+    ];
+
+    loadMoreBtn.addEventListener('click', () => {
+      morePosts.forEach(post => {
+        const article = document.createElement('article');
+        article.className = 'blog-post';
+        article.innerHTML = `
+          <h3>${post.title}</h3>
+          <p>${post.description}</p>
+        `;
+        blogList.appendChild(article);
+      });
+      loadMoreBtn.style.display = 'none'; // Hide button after loading more posts
+    });
+  </script>
+</body>
+</html>
